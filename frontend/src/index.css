@@ -1,0 +1,313 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #f5efe5;
+    color: #2c1e15;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Bright warm sunlit sand-linen editorial background */
+  body {
+    font-family: 'Source Sans 3', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    background-color: #f5efe5;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 10% -10%, rgba(217, 130, 74, 0.16), transparent 60%),
+      radial-gradient(ellipse 70% 45% at 92% 0%, rgba(168, 122, 82, 0.14), transparent 58%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Lora', 'Noto Sans Devanagari', Georgia, serif;
+    letter-spacing: -0.015em;
+    color: #2a1c12;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #efe7da;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c7b49b;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a3886a;
+  }
+}
+
+@layer components {
+  /* Crisp warm ivory cards with sandstone hairline borders */
+  .glass-card {
+    @apply rounded-2xl border border-[#e3d5c2] bg-[#fffdf9] text-[#2c1e15];
+    box-shadow: 0 2px 6px rgba(74, 48, 28, 0.05), 0 10px 24px rgba(74, 48, 28, 0.07);
+  }
+
+  .glass-panel {
+    @apply rounded-2xl border border-[#dfd0bc] bg-[#fffcf6] text-[#2c1e15];
+    box-shadow: 0 4px 12px rgba(74, 48, 28, 0.07), 0 18px 36px rgba(74, 48, 28, 0.09);
+  }
+
+  /* Rich terracotta-brown primary button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#a64720] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-[#8c3a19] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#d6c5ae] bg-[#f4ece0] px-4 py-2.5 text-sm font-medium text-[#3b281c] transition-colors duration-150 hover:border-[#b9a082] hover:bg-[#e9decb] active:scale-[0.99] disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#c82828] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-[#a91d1d] active:scale-[0.99];
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-[#d7c6b0] bg-[#fffdf9] px-3.5 py-2.5 text-sm text-[#2c1e15] placeholder-[#947d69] outline-none transition focus:border-[#a64720] focus:ring-2 focus:ring-[#a64720]/20;
+  }
+
+  .label-text {
+    @apply mb-1.5 block text-xs font-semibold text-[#5e4432];
+  }
+
+  /* Rich warm roasted-espresso weather hero card for crisp bright contrast */
+  .blue-hero-card {
+    @apply relative overflow-hidden rounded-xl border border-[#4a3122] text-white;
+    background: linear-gradient(155deg, #6e452c 0%, #4e2f1d 55%, #341e12 100%);
+    box-shadow: 0 10px 26px rgba(52, 30, 18, 0.25);
+  }
+  .blue-hero-card h3,
+  .blue-hero-card p,
+  .blue-hero-card span,
+  .blue-hero-card div {
+    color: #fff7ed;
+  }
+
+  .blue-hero-substrip {
+    @apply rounded-xl border border-white/20 bg-black/20 backdrop-blur-sm;
+  }
+
+  .feature-pill-badge {
+    @apply inline-flex items-center gap-2.5 rounded-full border border-[#d9c7b0] bg-[#fffdf9] px-3.5 py-2 text-xs font-medium text-[#3a271b] shadow-sm transition hover:border-[#b34e25] hover:bg-[#fdf6ec];
+  }
+
+  .feature-pill-num {
+    @apply flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#a64720] text-[11px] font-bold text-white;
+  }
+
+  .phone-frame {
+    @apply rounded-[1.8rem] border-[6px] border-[#3d281a] shadow-2xl overflow-hidden bg-[#fffdf9];
+    box-shadow: 0 20px 50px rgba(61, 40, 26, 0.25);
+  }
+}
+
+/* Automatic bright warm-brown ink harmonization for dark-utility JSX classes */
+.text-white {
+  color: #2a1c12;
+}
+.text-slate-100,
+.text-slate-200 {
+  color: #3d2a1d;
+}
+.text-slate-300 {
+  color: #5c4333;
+}
+.text-slate-400 {
+  color: #7c6250;
+}
+.text-cyan-100,
+.text-cyan-200,
+.text-cyan-300,
+.text-sky-100,
+.text-sky-200,
+.text-sky-300,
+.text-blue-200,
+.text-blue-200\/75,
+.text-blue-200\/70,
+.text-cyan-200\/80 {
+  color: #9a411c !important;
+}
+.text-emerald-100,
+.text-emerald-200,
+.text-emerald-300 {
+  color: #166534 !important;
+}
+.text-amber-100,
+.text-amber-200,
+.text-amber-300 {
+  color: #92400e !important;
+}
+.text-orange-100,
+.text-orange-200,
+.text-orange-300 {
+  color: #9a3412 !important;
+}
+.text-purple-100,
+.text-purple-200,
+.text-purple-300 {
+  color: #6b21a8 !important;
+}
+.text-red-100,
+.text-red-200,
+.text-red-300 {
+  color: #991b1b !important;
+}
+.text-zinc-100,
+.text-zinc-200 {
+  color: #3a271b;
+}
+.text-zinc-300 {
+  color: #5e4432;
+}
+.text-zinc-400 {
+  color: #7d6452;
+}
+.border-white\/10,
+.border-white\/15,
+.border-blue-400\/15,
+.border-blue-400\/20,
+.border-blue-400\/25,
+.border-slate-400\/15,
+.border-slate-400\/20,
+.border-slate-400\/25 {
+  border-color: #e2d4c0 !important;
+}
+.bg-white\/5 {
+  background-color: #f3ebdf !important;
+}
+.bg-black\/30,
+.bg-black\/35 {
+  background-color: #f0e6d8 !important;
+}
+
+/* Preserve crisp bright white text on solid buttons, dark weather hero & badges */
+.btn-primary,
+.btn-primary *,
+.btn-danger,
+.btn-danger *,
+.feature-pill-num,
+.blue-hero-card,
+.blue-hero-card *,
+.bg-\[\#a64720\],
+.bg-\[\#a64720\] *,
+.bg-\[\#d95f18\],
+.bg-\[\#d95f18\] *,
+.bg-royal-600,
+.bg-royal-600 *,
+.bg-emerald-600,
+.bg-emerald-600 *,
+.bg-red-600,
+.bg-red-600 * {
+  color: #ffffff !important;
+}
+
+/* Warm card surface override for hardcoded dark hexes */
+.bg-\[\#070f1d\],
+.bg-\[\#0c1628\],
+.bg-\[\#0b1526\],
+.bg-\[\#060c17\],
+.bg-\[\#08101d\],
+.bg-\[\#0d1c33\],
+.bg-\[\#0f1d35\] {
+  background-color: #faf4ea !important;
+}
+
+/* Soft ambient lightning flash inside weather card */
+@keyframes thunder-pulse {
+  0%, 88%, 100% { opacity: 0; }
+  90% { opacity: 0.25; }
+  92% { opacity: 0.06; }
+  94% { opacity: 0.36; }
+  97% { opacity: 0; }
+}
+.animate-thunder-flash {
+  animation: thunder-pulse 7s ease-in-out infinite;
+}
+
+/* Subtle active mission progress pulse */
+@keyframes bar-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+.mission-bar-active {
+  position: relative;
+  overflow: hidden;
+}
+.mission-bar-active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  animation: bar-shimmer 2.8s ease-in-out infinite;
+}
+
+/* Rotating Doppler sweep inside weather card */
+@keyframes doppler-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-doppler {
+  animation: doppler-spin 8s linear infinite;
+}
+
+/* Warm light Leaflet styling */
+.leaflet-container {
+  background: #ede4d5 !important;
+  font-family: 'Source Sans 3', system-ui, sans-serif !important;
+  z-index: 1;
+}
+.leaflet-popup-content-wrapper {
+  background: #fffdf9 !important;
+  color: #2c1e15 !important;
+  border: 1px solid #d9c7b0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 28px rgba(74, 48, 28, 0.16) !important;
+}
+.leaflet-popup-tip {
+  background: #fffdf9 !important;
+}
+.leaflet-control-zoom a {
+  background: #fffdf9 !important;
+  color: #4a3222 !important;
+  border-color: #d9c7b0 !important;
+}
+.leaflet-control-zoom a:hover {
+  background: #a64720 !important;
+  color: #fff !important;
+}
+.leaflet-control-attribution {
+  background: rgba(255, 253, 249, 0.9) !important;
+  color: #6e5441 !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a {
+  color: #a64720 !important;
+}
+
+.rs-marker-pulse {
+  animation: rs-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes rs-ping {
+  0% { transform: scale(1); opacity: 0.85; }
+  75%, 100% { transform: scale(1.9); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-thunder-flash,
+  .animate-doppler,
+  .mission-bar-active::after {
+    animation: none !important;
+  }
+}
